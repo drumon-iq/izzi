@@ -1,17 +1,19 @@
 
 (in-package :izzi)
 
+(defparameter *canvas* nil)
+
 (defun clear-canvas (&key (red 255)
                        (green 255)
                        (blue 255))
-  (sdl2:set-render-draw-color *canvas* red green blue)
+  (sdl2:set-render-draw-color *canvas* red green blue 255)
   (sdl2:render-clear *canvas*))
 
 (defun draw-line (x1 y1 x2 y2
                   &key (red 0)
                      (green 0)
                      (blue 0))
-  (sdl2:set-render-draw-color *canvas* red green blue)
+  (sdl2:set-render-draw-color *canvas* red green blue 255)
   (sdl2:render-draw-line *canvas* x1 y1 x2 y2))
 
 (defun update-canvas ()
@@ -32,7 +34,7 @@
                               :w ,window-w
                               :h ,window-h)
       (sdl2:with-renderer (renderer window)
-        (defparameter *canvas* renderer) ; I am not sure how wrong things will go with this
+        (setf *canvas* renderer)
         (sdl2:with-event-loop (:method :poll)
           (:idle ()
                  (progn ,@body))
