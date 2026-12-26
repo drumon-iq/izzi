@@ -1,5 +1,5 @@
 
-(defpackage :izzi
+(defpackage :hmmm-lab
   (:use :cl)
   (:export
    #:with-canvas-loop

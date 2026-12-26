@@ -1,6 +1,6 @@
 
-(defsystem "izzi"
-  :description "A abstraction layer for SDL2 and OpenGL"
+(defsystem "hmmm-lab"
+  :description "A Project all about exploring math visually"
   :version "alpha"
   :author "Arif D. B. R. <arifdbr@gmail.com>"
   :license "GPL 3"

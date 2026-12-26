@@ -1,5 +1,5 @@
 
-(in-package :izzi)
+(in-package :hmmm-lab)
 
 (defparameter *canvas* nil)
 
